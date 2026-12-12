@@ -1,41 +1,76 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="HD Creative Labs creates practical digital tools and clean websites for small businesses.">
-<title>HD Creative Labs | Digital Products & Websites</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010">
+<title>HD Budget Tracker</title>
 <style>
-:root{--bg:#101010;--panel:#191919;--gold:#c7a66a;--cream:#f4efe6;--muted:#b7b0a5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif;line-height:1.6}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;gap:12px;flex-wrap:wrap}
-.logo{font-weight:800;letter-spacing:2px}.logo span{color:var(--gold)}nav a{color:var(--cream);text-decoration:none;margin-left:18px;font-size:14px}
-.hero{padding:80px 7% 70px;max-width:1050px}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(38px,8vw,70px);line-height:1.04;margin:16px 0}p{color:var(--muted)}
-.btn{display:inline-block;padding:13px 20px;background:var(--gold);color:#17130c;text-decoration:none;font-weight:bold;border-radius:3px;margin:10px 8px 0 0}
-.btn.secondary{background:transparent;color:var(--cream);border:1px solid #77664a}
-section{padding:48px 7%;border-top:1px solid #292929}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:var(--panel);padding:24px;border:1px solid #333;border-radius:7px}.tag{color:var(--gold);font-size:12px;letter-spacing:2px}
-h2{font-size:30px;margin:0 0 20px}h3{margin-top:8px}
-footer{padding:28px 7%;color:var(--muted);border-top:1px solid #333;font-size:13px}
-.small{font-size:12px;color:#9e968a}
+:root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--gold:#d3b477;--text:#f4f0e8;--muted:#a9a49a;--line:#30333a;--green:#80c69a;--red:#e58b8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+header{padding:22px 18px 18px;border-bottom:1px solid var(--line);background:#111214}.wrap{max-width:900px;margin:auto}
+.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:700}h1{font-size:26px;margin:7px 0 2px}.sub{color:var(--muted);font-size:13px}
+main{padding:18px;max-width:900px;margin:auto}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+input,select,button{font:inherit}input,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#111317;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--gold)}.month{max-width:190px}.currency{max-width:125px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.label{font-size:12px;color:var(--muted)}.amount{font-size:clamp(18px,4vw,24px);font-weight:700;margin-top:7px;overflow-wrap:anywhere}
+.income{color:var(--green)}.expense{color:var(--red)}.balance{color:var(--gold)}
+.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#17130b;width:100%}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.list{display:flex;flex-direction:column;gap:9px}
+.transaction{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px;background:#111317;border:1px solid var(--line);border-radius:10px}
+.tx-title{font-weight:700;font-size:14px;overflow-wrap:anywhere}.tx-meta{font-size:11px;color:var(--muted);margin-top:3px}.tx-right{text-align:right;white-space:nowrap}
+.tx-amount{font-weight:700;font-size:14px}.delete{padding:5px 8px;margin-top:4px;font-size:11px}.empty{color:var(--muted);text-align:center;padding:22px 8px;font-size:13px}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.barbg{height:9px;border-radius:20px;background:#30333a;overflow:hidden;margin-top:8px}.bar{height:100%;background:var(--gold);width:0}
+footer{text-align:center;color:#777;font-size:11px;padding:18px}
+@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.cards .card:last-child{grid-column:1/-1}.layout{grid-template-columns:1fr}}
+@media(max-width:390px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
 </style></head>
 <body>
-<header><div class="logo">HD <span>CREATIVE LABS</span></div><nav><a href="#products">Products</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header>
+<header><div class="wrap"><div class="brand">HD CREATIVE LABS</div><h1>Personal Budget Tracker</h1><div class="sub">A simple place to organise your income and expenses.</div></div></header>
 <main>
-<div class="hero"><div class="eyebrow">DIGITAL PRODUCTS · WEB EXPERIENCES</div>
-<h1>Thoughtful digital tools.<br><span style="color:var(--gold)">Beautifully simple.</span></h1>
-<p>HD Creative Labs creates practical digital resources and clean, mobile-friendly websites for everyday ideas and growing small businesses.</p>
-<a class="btn" href="#products">Explore products</a><a class="btn secondary" href="#services">View services</a></div>
-<section id="products"><div class="tag">THE DIGITAL SHOP</div><h2>Useful tools for everyday life</h2>
-<div class="grid"><article class="card"><div class="tag">FEATURED PRODUCT</div><h3>Personal Budget Tracker</h3><p>A simple spreadsheet to record income, expenses and your running balance. Designed for easy editing.</p><p><b>Introductory sample · Free preview</b></p><a class="btn" href="HDCL_Budget_Tracker.xlsx" download>Download sample</a></article>
-<article class="card"><div class="tag">COMING SOON</div><h3>Study Planner</h3><p>A clean weekly planner for organising study sessions, tasks and deadlines.</p></article>
-<article class="card"><div class="tag">COMING SOON</div><h3>Social Media Templates</h3><p>Simple promotional layouts for small shops and creators.</p></article></div>
-<p class="small">This is a demonstration storefront. No checkout or payment is enabled.</p></section>
-<section id="services"><div class="tag">WHAT WE CAN CREATE</div><h2>Digital services</h2><div class="grid">
-<article class="card"><h3>Starter websites</h3><p>Simple mobile-friendly pages for a business, portfolio or event.</p></article>
-<article class="card"><h3>Digital design</h3><p>Promotional graphics, social posts and presentation layouts.</p></article>
-<article class="card"><h3>Product setup</h3><p>Organised digital downloads and clear product information.</p></article></div>
-</section>
-<section id="contact"><div class="tag">LET'S CONNECT</div><h2>Have a project in mind?</h2><p>For enquiries, ask a parent or guardian to help manage customer communication and business arrangements.</p><p><b>Email:</b> [Add a guardian-approved business contact]</p><p class="small">Replace this placeholder before publishing. Do not publish a home address, personal phone number or school details.</p></section>
-</main><footer>© 2026 HD Creative Labs · Demo website · Built with care.</footer>
-</body></html>
+<div class="toolbar"><input class="month" type="month" id="monthFilter" aria-label="Choose month">
+<select class="currency" id="currency" aria-label="Currency"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="AED">د.إ AED</option><option value="OMR">ر.ع. OMR</option><option value="GBP">£ GBP</option></select>
+<button class="secondary" id="exportBtn" type="button">Export CSV</button></div>
+<section class="cards">
+<div class="card"><div class="label">TOTAL INCOME</div><div class="amount income" id="incomeTotal">₹0.00</div></div>
+<div class="card"><div class="label">TOTAL EXPENSES</div><div class="amount expense" id="expenseTotal">₹0.00</div></div>
+<div class="card"><div class="label">REMAINING BALANCE</div><div class="amount balance" id="balanceTotal">₹0.00</div></div></section>
+<div class="layout">
+<section class="panel"><h2>Add a transaction</h2><form id="transactionForm"><div class="formgrid">
+<div class="full"><label class="note" for="description">Description</label><input id="description" maxlength="70" placeholder="e.g. Pocket money, books" required></div>
+<div><label class="note" for="type">Type</label><select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+<div><label class="note" for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+<div><label class="note" for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Bills</option><option>Savings</option><option>Entertainment</option><option>Health</option><option>Other</option></select></div>
+<div><label class="note" for="date">Date</label><input id="date" type="date" required></div>
+<div class="full"><label class="note" for="notes">Notes (optional)</label><input id="notes" maxlength="120" placeholder="Add a short note"></div>
+<div class="full"><button class="primary" type="submit">+ Add transaction</button></div>
+</div></form><p class="note">Your entries are saved in this browser on this device. Clearing browser data may erase them.</p></section>
+<section class="panel"><div class="row"><h2>Monthly overview</h2><span class="note" id="transactionCount">0 entries</span></div>
+<div class="row"><span class="note">Income</span><strong class="income" id="overviewIncome">₹0.00</strong></div><div class="barbg"><div class="bar" id="incomeBar"></div></div>
+<div class="row" style="margin-top:16px"><span class="note">Expenses</span><strong class="expense" id="overviewExpense">₹0.00</strong></div><div class="barbg"><div class="bar" id="expenseBar" style="background:var(--red)"></div></div>
+<p class="note" style="margin-top:15px">The bars compare income and expenses for the selected month.</p></section></div>
+<section class="panel"><div class="row"><h2>Transactions</h2><select id="typeFilter" style="max-width:145px"><option value="all">All types</option><option value="income">Income only</option><option value="expense">Expenses only</option></select></div><div class="list" id="transactionList"><div class="empty">No transactions yet. Add your first entry above.</div></div></section>
+<section class="panel"><h2>Data & privacy</h2><p class="note">This tracker works locally in your browser. It does not send your transactions to HD Creative Labs or a server. It is not password-protected, so use it only on a device you trust.</p><button class="secondary danger" id="clearBtn" type="button">Clear all saved transactions</button></section>
+</main><footer>© 2026 HD Creative Labs · Personal Budget Tracker</footer>
+<script>
+(()=>{const KEY='hdcl_budget_transactions_v1', $=id=>document.getElementById(id), now=new Date(), pad=n=>String(n).padStart(2,'0');
+$('date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;$('monthFilter').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+let transactions=[];try{transactions=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(transactions))transactions=[]}catch(e){}
+const money=n=>{try{return new Intl.NumberFormat('en-IN',{style:'currency',currency:$('currency').value,maximumFractionDigits:2}).format(n||0)}catch(e){return (n||0).toFixed(2)}},save=()=>localStorage.setItem(KEY,JSON.stringify(transactions)),monthly=()=>transactions.filter(t=>t.date&&t.date.startsWith($('monthFilter').value));
+function render(){const a=monthly(),inc=a.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=a.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+$('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);$('balanceTotal').textContent=money(inc-exp);$('overviewIncome').textContent=money(inc);$('overviewExpense').textContent=money(exp);$('transactionCount').textContent=`${a.length} ${a.length===1?'entry':'entries'}`;
+const max=Math.max(inc,exp,1);$('incomeBar').style.width=inc/max*100+'%';$('expenseBar').style.width=exp/max*100+'%';
+const type=$('typeFilter').value,shown=a.filter(t=>type==='all'||t.type===type).sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id),list=$('transactionList');list.innerHTML='';
+if(!shown.length){list.innerHTML='<div class="empty">No matching transactions for this month.</div>';return}
+shown.forEach(t=>{const item=document.createElement('div');item.className='transaction';const left=document.createElement('div'),title=document.createElement('div'),meta=document.createElement('div');title.className='tx-title';title.textContent=t.description;meta.className='tx-meta';meta.textContent=`${t.date} · ${t.category}${t.notes?' · '+t.notes:''}`;left.append(title,meta);
+const right=document.createElement('div');right.className='tx-right';const amt=document.createElement('div');amt.className='tx-amount '+(t.type==='income'?'income':'expense');amt.textContent=(t.type==='income'?'+':'−')+money(t.amount);
+const del=document.createElement('button');del.className='secondary delete';del.type='button';del.textContent='Delete';del.addEventListener('click',()=>{if(confirm('Delete this transaction?')){transactions=transactions.filter(x=>x.id!==t.id);save();render()}});right.append(amt,del);item.append(left,right);list.append(item)})}
+$('transactionForm').addEventListener('submit',e=>{e.preventDefault();const description=$('description').value.trim(),amount=Number($('amount').value),date=$('date').value;if(!description||!Number.isFinite(amount)||amount<=0||!date){alert('Please enter a description, valid amount and date.');return}
+transactions.push({id:Date.now()+Math.floor(Math.random()*1000),description,type:$('type').value,amount,category:$('category').value,date,notes:$('notes').value.trim()});save();$('description').value='';$('amount').value='';$('notes').value='';render()});
+$('monthFilter').addEventListener('change',render);$('typeFilter').addEventListener('change',render);$('currency').addEventListener('change',render);
+$('clearBtn').addEventListener('click',()=>{if(confirm('This will permanently remove all transactions saved in this browser. Continue?')){transactions=[];save();render()}});
+$('exportBtn').addEventListener('click',()=>{const rows=[['Date','Description','Type','Category','Amount','Notes'],...monthly().map(t=>[t.date,t.description,t.type,t.category,t.amount,t.notes||''])],csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='HDCL-budget-transactions.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)});
+render()})();
+</script></body></html>
